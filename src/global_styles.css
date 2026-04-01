@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+/* --- Light Mode (Lighter & Cleaner) --- */
+  --scout-bg: #fafafa;           /* Blanco papel muy ligero */
+  --scout-surface: #ffffff;      /* Superficie de tarjetas */
+  --scout-foreground: #1a1a1a;   /* Texto principal casi negro */
+  --scout-accent: #09d19f;       /* Tu verde cian */
+  --scout-muted: #71717a;        /* Gris para subtítulos */
+  
+  /* Scrollbar Light */
+  --scout-track: #f1f1f1;
+}
+.dark,
+[data-theme="dark"] {
+/* --- Dark Mode (Deep & High Contrast) --- */
+  --scout-bg: #09090b;           /* Fondo profundo tipo Dashboard moderno */
+  --scout-surface: #121214;      /* Superficie de tarjetas sutilmente más clara */
+  --scout-foreground: #f4f4f5;   /* Texto casi blanco */
+  --scout-accent: #09d19f;       /* El verde resalta más aquí */
+  --scout-muted: #a1a1aa;        /* Gris tenue para info secundaria */
+  
+  /* Scrollbar Dark */
+  --scout-track: #18181b;
+}
+
+/* Aplicación global suave */
+body {
+  background-color: var(--scout-bg);
+  color: var(--scout-foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Global Scrollbar Customization --- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: var(--scout-bg);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scout-track);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track:hover {
+  background: var(--scout-muted-foreground);
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scout-thumb);
+  border-radius: 4px;
+  border: 2px solid var(--scout-bg); /* Crea un efecto de separación */
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scout-foreground);
+  box-shadow: 0 0 8px var(--scout-foreground);
+}
